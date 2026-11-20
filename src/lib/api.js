@@ -1,8 +1,8 @@
-// Mock-first API layer. With VITE_API_URL empty, submissions are saved to localStorage.
-// Set VITE_API_URL to your backend and these POST to:
+// Mock-first API layer. With NEXT_PUBLIC_API_URL empty, submissions are saved to localStorage.
+// Set NEXT_PUBLIC_API_URL to your backend and these POST to:
 //   POST {API}/franchise-leads   -> { id }
 //   POST {API}/event-bookings    -> { id }
-const API = import.meta.env.VITE_API_URL;
+import { API_BASE_URL as API } from './config';
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function post(path, payload, prefix) {

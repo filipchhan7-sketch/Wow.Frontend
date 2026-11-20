@@ -1,4 +1,4 @@
-﻿import Reveal from '../Reveal';
+import Reveal from '../Reveal';
 import Button from '../Button';
 import { VISION } from '../../data/content';
 

@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { SITE } from '../data/content';
 import { Logo } from './Header';
 
@@ -63,7 +63,7 @@ export default function Footer() {
             <h4 className="mb-4 text-sm font-bold uppercase tracking-widest text-brand-yellow">{c.title}</h4>
             <ul className="space-y-2 text-sm text-brand-tile/75">
               {c.links.map(([label, to]) => (
-                <li key={to}><Link to={to} className="transition hover:text-brand-yellow">{label}</Link></li>
+                <li key={to}><Link href={to} className="transition hover:text-brand-yellow">{label}</Link></li>
               ))}
             </ul>
           </div>
@@ -96,8 +96,8 @@ export default function Footer() {
       <div className="border-t border-brand-tile/10 py-6">
         <div className="container-x flex flex-col items-center justify-between gap-3 text-xs text-brand-tile/60 sm:flex-row">
           <p>© {new Date().getFullYear()} WOW POTATO. All rights reserved.</p>
-          <p className="space-x-4"><Link to="/privacy" className="hover:text-brand-tile">Privacy Policy</Link><Link to="/terms" className="hover:text-brand-tile">Terms &amp; Conditions</Link>
-          <Link to="/login" className="hover:text-white">Staff login</Link></p>
+          <p className="space-x-4"><Link href="/privacy" className="hover:text-brand-tile">Privacy Policy</Link><Link href="/terms" className="hover:text-brand-tile">Terms &amp; Conditions</Link>
+          <Link href="/login" className="hover:text-white">Staff login</Link></p>
         </div>
       </div>
     </footer>

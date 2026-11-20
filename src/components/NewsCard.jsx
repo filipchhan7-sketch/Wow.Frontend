@@ -1,13 +1,17 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import NewsArtwork from './NewsArtwork';
 
-export const fmtDate = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+import { fmtDate } from '../utils/format';
+
+export { fmtDate };
 
 export default function NewsCard({ post, editorialArtwork = false }) {
   return (
     <motion.div layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} whileHover={{ y: -8 }} className="h-full">
-      <Link to={`/news/${post.slug}`} className="card flex h-full flex-col overflow-hidden p-0">
+      <Link href={`/news/${post.slug}`} className="card flex h-full flex-col overflow-hidden p-0">
         {editorialArtwork ? (
           <NewsArtwork post={post} />
         ) : (

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import SectionTitle from '../SectionTitle';
 import Reveal from '../Reveal';
 import Button from '../Button';
@@ -15,7 +15,7 @@ export default function StoresTeaser() {
         <div className="space-y-4">
           {STORES.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.1}>
-              <Link to="/stores" className="card flex items-center gap-4 transition hover:-translate-y-1">
+              <Link href="/stores" className="card flex items-center gap-4 transition hover:-translate-y-1">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-red text-2xl">📍</span>
                 <div><p className="font-display text-lg font-bold">{s.mall}</p><p className="text-sm text-brand-choc/60">{s.city} · {s.hours}</p></div>
               </Link>

@@ -1,8 +1,8 @@
 // Login helper.
-// - If VITE_API_URL is set: POST {API}/auth/login  { email, password }  ->  { token, name }
+// - If NEXT_PUBLIC_API_URL is set: POST {API}/auth/login  { email, password }  ->  { token, name }
 // - If not set: demo mode with the fake account below (for development only).
 
-const API = import.meta.env.VITE_API_URL;
+import { API_BASE_URL as API } from './config';
 const KEY = 'wp_auth';
 const DEMO = { email: 'admin@wowpotato.com', password: 'admin123' };
 export const DEMO_MODE = !API;

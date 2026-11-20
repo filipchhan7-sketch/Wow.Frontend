@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 
 // Illustrated fry box (pure SVG) — swap for a real product photo anytime.

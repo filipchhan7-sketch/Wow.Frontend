@@ -1,3 +1,5 @@
+'use client';
+
 import { motion, useReducedMotion } from 'framer-motion';
 import { MENU_HERO } from '../../data/menu';
 import Button from '../Button';

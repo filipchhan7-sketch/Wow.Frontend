@@ -1,3 +1,5 @@
+'use client';
+
 import AdminIcon from './AdminIcon';
 
 export default function AdminTopbar({ title, onOpenMenu, onNotify }) {

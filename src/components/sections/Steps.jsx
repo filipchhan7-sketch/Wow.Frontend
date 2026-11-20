@@ -1,4 +1,6 @@
-﻿import { motion } from 'framer-motion';
+'use client';
+
+import { motion } from 'framer-motion';
 import SectionTitle from '../SectionTitle';
 import { FRANCHISE_STEPS } from '../../data/content';
 

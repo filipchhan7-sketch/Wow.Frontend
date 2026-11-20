@@ -1,5 +1,9 @@
-﻿import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import NavLink from './common/NavLink';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NAV } from '../data/content';
 import Button from './Button';
@@ -10,7 +14,7 @@ const MASCOT_LOGO_IMAGE = '/images/wow-logo.png';
 
 export function Logo({ light = false, imageOnly = false }) {
   return (
-    <Link to="/home" className="group flex items-center gap-2" aria-label="WOW POTATO home">
+    <Link href="/home" className="group flex items-center gap-2" aria-label="WOW POTATO home">
       <img
         src={imageOnly ? MASCOT_LOGO_IMAGE : LOGO_IMAGE}
         alt="WOW POTATO"
@@ -44,7 +48,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [franchiseOpen, setFranchiseOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -56,6 +60,8 @@ export default function Header() {
 
   const headerStyle = (pathname === '/story' || pathname === '/' || pathname === '/home') && !scrolled && !open
     ? 'bg-brand-yellow'
+    : pathname === '/menu' && !scrolled && !open
+      ? 'bg-brand-yellow'
     : pathname === '/login' || scrolled || open
       ? 'bg-brand-cream/95 shadow-card backdrop-blur-md'
       : 'bg-transparent';
@@ -74,7 +80,7 @@ export default function Header() {
                 </NavLink>
                 <div className={`absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3 transition-opacity duration-150 ${franchiseOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}>
                   <div className="rounded-2xl bg-white p-2 text-brand-choc shadow-xl ring-1 ring-brand-choc/10">
-                    {[['Franchise Opportunity', '/franchise'], ['International Franchise', '/international'], ['Franchise Application', '/franchise/apply']].map(([label, to]) => <Link key={to} to={to} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-brand-yellow/40">{label}</Link>)}
+                    {[['Franchise Opportunity', '/franchise'], ['International Franchise', '/international'], ['Franchise Application', '/franchise/apply']].map(([label, to]) => <Link key={to} href={to} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-brand-yellow/40">{label}</Link>)}
                   </div>
                 </div>
               </div>
@@ -127,10 +133,10 @@ export default function Header() {
                       {n.label}
                     </span>
                   </NavLink>
-                  {n.to === '/franchise' && <div className="ml-5 border-l-2 border-brand-yellow pl-3">{[['Franchise Opportunity', '/franchise'], ['International Franchise', '/international'], ['Franchise Application', '/franchise/apply']].map(([label, to]) => <Link key={to} to={to} className="block rounded-xl px-4 py-2 text-sm font-semibold text-brand-choc/75 hover:bg-brand-yellow/40">{label}</Link>)}</div>}
+                  {n.to === '/franchise' && <div className="ml-5 border-l-2 border-brand-yellow pl-3">{[['Franchise Opportunity', '/franchise'], ['International Franchise', '/international'], ['Franchise Application', '/franchise/apply']].map(([label, to]) => <Link key={to} href={to} className="block rounded-xl px-4 py-2 text-sm font-semibold text-brand-choc/75 hover:bg-brand-yellow/40">{label}</Link>)}</div>}
                 </motion.div>
               ))}
-              <Link to="/contact" className="rounded-2xl px-4 py-3 font-display text-2xl font-semibold hover:bg-brand-yellow/40">Contact</Link>
+              <Link href="/contact" className="rounded-2xl px-4 py-3 font-display text-2xl font-semibold hover:bg-brand-yellow/40">Contact</Link>
             </div>
           </motion.nav>
         )}

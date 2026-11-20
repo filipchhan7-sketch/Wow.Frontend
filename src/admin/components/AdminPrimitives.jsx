@@ -1,3 +1,5 @@
+'use client';
+
 import { initials } from '../data';
 
 const statusStyles = {

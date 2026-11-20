@@ -1,13 +1,15 @@
+'use client';
+
 import AdminIcon from './AdminIcon';
 import { ADMIN_NAV } from '../data';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 
 export default function AdminSidebar({ page, onNavigate, open, onClose }) {
   return <>
     <button type="button" aria-label="Close navigation" aria-hidden={!open} disabled={!open} tabIndex={open ? 0 : -1} className={`fixed inset-0 z-40 bg-brand-choc/45 transition-opacity lg:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`} onClick={onClose} />
     <aside className={`fixed inset-y-0 left-0 z-50 flex w-[272px] flex-col bg-brand-choc px-4 py-5 text-brand-tile transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${open ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}>
       <div className="flex items-center justify-between px-2 pb-8">
-        <Link to="/home" className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
+        <Link href="/home" className="flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-yellow font-display text-xl font-bold text-brand-choc">W</span>
           <span className="font-display text-xl font-semibold tracking-tight">WOW <span className="text-brand-yellow">POTATO</span></span>
         </Link>

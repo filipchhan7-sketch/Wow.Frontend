@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { PageHeading, Panel, PanelHeading, Toggle } from '../components/AdminPrimitives';
 

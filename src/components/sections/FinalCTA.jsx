@@ -1,4 +1,6 @@
-﻿import { motion } from 'framer-motion';
+'use client';
+
+import { motion } from 'framer-motion';
 import { FranchiseCTA } from '../Button';
 import EmojiIcon from '../EmojiIcon';
 

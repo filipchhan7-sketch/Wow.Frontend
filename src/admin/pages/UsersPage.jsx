@@ -1,3 +1,5 @@
+'use client';
+
 import { useMemo, useState } from 'react';
 import { DataTable, PageHeading, Panel, StatusBadge, TableCell, TableRow, UserAvatar } from '../components/AdminPrimitives';
 import { INITIAL_USERS } from '../data';

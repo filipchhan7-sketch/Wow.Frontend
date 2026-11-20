@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { track } from '../lib/analytics';
 import EmojiIcon from './EmojiIcon';
@@ -27,7 +29,7 @@ export default function Button({
     onClick?.(e);
   };
   let el;
-  if (to) el = <Link to={to} className={cls} onClick={handle}>{children}</Link>;
+  if (to) el = <Link href={to} className={cls} onClick={handle}>{children}</Link>;
   else if (href) el = <a href={href} target="_blank" rel="noreferrer" className={cls} onClick={handle}>{children}</a>;
   else el = <button type={type} disabled={disabled} className={`${cls} ${disabled ? 'cursor-not-allowed opacity-60' : ''}`} onClick={handle}>{children}</button>;
   return (
