@@ -1,0 +1,7 @@
+/* Golden-fries artwork: transparent on the left (where the headline sits), full photo on the right. */
+@media (min-width: 1024px) {
+  .artFade {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.6) 32%, #000 52%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 14%, rgba(0, 0, 0, 0.6) 32%, #000 52%);
+  }
+}

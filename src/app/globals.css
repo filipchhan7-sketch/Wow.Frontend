@@ -3,19 +3,6 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --brand-dark: 37 17 5;
-    --brand-crimson: 93 4 20;
-    --brand-brown-yellow: 212 148 0;
-    --brand-potato: 228 198 166;
-    --brand-charred: 57 35 22;
-    --brand-scarlet: 146 9 32;
-    --brand-yellow: 247 172 0;
-    --brand-tile: 254 249 243;
-  }
-}
-
-@layer base {
   html { scroll-behavior: smooth; }
   body { @apply bg-brand-cream text-brand-choc font-sans antialiased overflow-x-hidden; }
   h1, h2, h3, h4 { @apply font-display; }
@@ -43,4 +30,17 @@
            placeholder:text-brand-choc/35 focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/40;
   }
   .input-error { @apply border-brand-red focus:border-brand-red focus:ring-brand-red/20; }
+}
+
+/* Page switch: new page fades in quickly. Plain CSS (keyed <main> remounts per route), so there is never
+   a second copy of the old page on screen and nothing waits on JavaScript. */
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.page-enter {
+  animation: page-in 0.15s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter { animation: none; }
 }

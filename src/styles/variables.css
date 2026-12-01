@@ -1,0 +1,11 @@
+/* WOW POTATO brand design tokens (space-separated RGB so Tailwind can apply opacity: rgb(var(--brand-yellow) / .5)). */
+:root {
+  --brand-dark: 37 17 5;
+  --brand-crimson: 93 4 20;
+  --brand-brown-yellow: 212 148 0;
+  --brand-potato: 228 198 166;
+  --brand-charred: 57 35 22;
+  --brand-scarlet: 146 9 32;
+  --brand-yellow: 247 172 0;
+  --brand-tile: 254 249 243;
+}

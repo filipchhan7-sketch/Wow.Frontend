@@ -1,59 +1,122 @@
-# WOW POTATO — Frontend (Next.js App Router + Tailwind CSS + JavaScript)
+# WOW POTATO — Frontend
 
-Franchise-recruitment + brand + menu website. Next.js 16 (App Router), React 19, Tailwind CSS 3, Framer Motion. Migrated from React + Vite + React Router; UI and behavior unchanged.
+Franchise-recruitment, brand and menu website for WOW POTATO.
 
-## Run it
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 3 · CSS Modules · Framer Motion · `next/image` · `next/font`.
+The backend (Spring Boot) is a separate project and is **not** part of this repository.
+
+## Quick start
+
+Requires Node.js 20.9 or newer.
+
 ```bash
 npm install
-npm run dev       # http://localhost:3000
-npm run build     # production build -> .next/
-npm run start     # serve the production build
+npm run dev          # http://localhost:3000
 ```
 
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (also type-checks) |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint (Next.js + TypeScript rules) |
+| `npm run typecheck` | `tsc --noEmit` |
+
 ## Pages
-`/` Home · `/story` · `/why-wow` · `/menu` (category filter + detail popup) · `/stores` (search + map) ·
-`/franchise` · `/franchise/apply` (5-step form) · `/international` · `/events` (booking form) ·
-`/news` (+ `/news/:slug`) · `/contact` · `/privacy` · `/terms`
+
+`/` (redirects to `/menu`) · `/home` · `/story` · `/menu` · `/stores` · `/franchise` · `/franchise/apply` ·
+`/international` · `/events` · `/news` · `/news/[slug]` · `/contact` · `/privacy` · `/terms` · `/login` · `/admin`
+
+`/login` and `/admin` are marked `noindex` and are disallowed in `robots.txt`. `/admin` is currently a UI preview with sample data and no access guard (as in the original app).
+
+## Folder structure
+
+```
+src/
+  app/                  Routes (one page.tsx per URL), layout, error/not-found, sitemap.ts, robots.ts, globals.css
+  components/
+    layout/             Navbar, Footer, Logo, SiteShell (header/footer + page transitions), FrozenRoute
+    ui/                 Button, Field, PageHeader, SectionTitle, Reveal, EmojiIcon, FeatureCard
+    common/             NavLink, FinalCTA, JsonLd, NotFoundContent
+  features/             One folder per feature: components/, data/, services/, types/
+    home/ story/ menu/ stores/ franchise/ events/ news/ contact/ legal/ auth/ admin/
+  services/             api.ts (HTTP client + mock mode), auth.service.ts
+  constants/content.ts  Site copy: contact details, navigation, steps, formats, stats...
+  lib/                  config.ts (env), analytics.ts, seo.ts (metadata helper)
+  types/                Shared types (content, api, auth)
+  styles/variables.css  Brand design tokens (colours as RGB triplets)
+  utils/                Small helpers (date format)
+public/images/          Photos and logos (paths are unchanged from the original site)
+```
+
+Components are **Server Components by default**. `'use client'` is only used where interactivity needs it
+(navbar, forms, search/filters, carousel, admin, animations that use hooks).
 
 ## Where to edit things
+
 | What | File |
 |---|---|
-| Copy, nav, steps, formats, stats, contact info | `src/data/content.js` |
-| Menu items (add `image: '/images/x.jpg'` for photos) | `src/data/menu.js` |
-| Stores (address, hours, phone) | `src/data/stores.js` |
-| News articles | `src/data/news.js` |
-| Brand colors / fonts / animations | `tailwind.config.mjs` |
-| Fry box illustration (swap for a photo) | `src/components/FryBox.jsx` |
+| Copy, navigation, steps, formats, stats, contact details | `src/constants/content.ts` |
+| Menu items | `src/features/menu/data/menu.ts` (photos for the menu page: `PHOTOS` in `MenuPage.tsx`) |
+| Stores (address, hours, phone, map links) | `src/features/stores/data/stores.ts` |
+| News articles | `src/features/news/data/news.ts` |
+| Brand colours | `src/styles/variables.css` (used by `tailwind.config.ts`) |
+| Fonts, animations, shadows | `tailwind.config.ts`, `src/app/layout.tsx` |
+| Per-page title and description | the `metadata` export in `src/app/<route>/page.tsx` |
 
-Put photos/logo in `public/` and reference them as `/name.jpg`.
+Put photos in `public/images/` and reference them as `/images/name.png`.
 
-## Project structure (Next.js)
-- `src/app/` — routes (one `page.js` per URL), `layout.js`, `globals.css`, `loading.js`, `error.js`, `not-found.js`
-- `src/views/` — page components (formerly `src/pages/`; renamed to avoid Next's Pages Router folder)
-- `src/components/` — shared UI; `components/layout/SiteShell.jsx` holds header/footer + page transitions
-- `src/lib/` — `config.js` (env), `api.js`, `auth.js`, `analytics.js`
+## Environment variables
 
+Copy `.env.example` to `.env.local`:
 
-## Waiting on management (placeholders already in place)
-- `STATS` in `content.js`: items with `approved: false` show "XXX / pending approval". Set `approved: true` once management approves the numbers.
-- Store sizes show `X m²` and investment shows "Contact us" (`FORMATS` in `content.js`).
-- Menu, store addresses/hours, news and legal pages are SAMPLE content.
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | Base URL of the Spring Boot API, no trailing slash, e.g. `https://api.wowpotato.com`. **Empty = demo mode** (forms save to `localStorage`, demo login). |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of this website (canonical URLs, Open Graph, sitemap, robots). Must be your real domain in production. |
+
+`NEXT_PUBLIC_*` values are embedded in the browser bundle at **build time**. Never put secrets in them, and rebuild after changing them.
+
+## Connecting the Spring Boot backend
+
+With `NEXT_PUBLIC_API_URL` set, the site sends JSON (`Content-Type: application/json`) to:
+
+| Request | Used by | Success response |
+|---|---|---|
+| `POST {API}/franchise-leads` | Franchise inquiry (`/franchise/apply`) | `{ "id": "..." }` |
+| `POST {API}/event-bookings` | Event booking form (`/events`) | `{ "id": "..." }` |
+| `POST {API}/auth/login` | Staff login (`/login`) | `{ "token": "...", "name": "..." }` (401/403 = wrong credentials) |
+
+Field names are defined in `src/features/franchise/types/index.ts`, `src/features/events/types/index.ts` and `src/types/auth.ts`.
+They were derived from what the frontend sends, so **compare them with your Spring DTOs**.
+
+**CORS / HTTPS (required in production):** the browser calls the API directly, so the Spring Boot app must allow the website's origin
+(`Access-Control-Allow-Origin`, and handle the `OPTIONS` preflight for `Content-Type: application/json`), and must be served over
+HTTPS when the website is (browsers block mixed content). Localhost URLs will not work from a deployed site.
+
+Login stores `{ token, name, email }` under the `wp_auth` key in `localStorage` (or `sessionStorage` when "Remember me" is off),
+exactly as the original app did. The token is not yet attached to any request because no endpoint in this frontend needs it.
 
 ## Analytics (GA4)
-1. Add the gtag snippet to `src/app/layout.js` using `next/script` with your Measurement ID (or use GTM — events go to `dataLayer`).
-2. Events fired (see `src/lib/analytics.js`): `franchise_cta_click {location}`, `application_started`,
-   `application_step_completed {step, step_name}`, `application_submitted`, `event_booking_submitted`, `store_selected`.
-3. Mark `application_submitted` as a conversion in GA4.
 
-## Connecting the backend
-By default forms use a mock API that saves to `localStorage` (key `wp_mock_WP` / `wp_mock_EV`).
-Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_URL`. (Staff login uses `POST {API}/auth/login`; after login it redirects to `?from=<path>` if present.) The frontend then POSTs JSON to:
-- `POST {API}/franchise-leads` → returns `{ "id": "..." }`
-- `POST {API}/event-bookings`  → returns `{ "id": "..." }`
+Events go to `window.dataLayer` and `gtag` (see `src/lib/analytics.ts`). To enable GA4, add two `next/script` tags to
+`src/app/layout.tsx` (load `https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX`, then call `gtag('config', ...)`).
+Events: `franchise_cta_click`, `application_started`, `application_step_completed`, `application_submitted`, `event_booking_submitted`, `store_selected`.
 
-Lead payload fields: fullName, company, position, email, phone, country, city, currentBusiness, fbExperience,
-existingStores, yearsInBusiness, investment, territoryCountry, territoryCity, stores, message, consent.
+## Deploying to Vercel
 
-## Deploy
-Any Node host or Vercel (zero config). No SPA rewrites are needed: Next.js serves every route itself.
-Set `NEXT_PUBLIC_API_URL` and `NEXT_PUBLIC_SITE_URL` in the host's environment settings.
+1. Import the repository in Vercel (framework preset: **Next.js**, no extra configuration needed).
+2. Set environment variables for Production (and Preview if wanted): `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL`.
+3. Deploy. Image optimisation (AVIF/WebP) is built in.
+4. In the Spring Boot app, allow the Vercel domain in CORS.
+5. Check `https://<your-domain>/sitemap.xml` and `/robots.txt`.
+
+Keep Spring Boot deployed separately; this project does not proxy or duplicate any backend API.
+
+## Waiting on management (placeholders already in place)
+
+- `STATS` in `content.ts`: items with `approved: false` show "XXX / pending approval". Set `approved: true` once the numbers are approved.
+- Store sizes show `X m²`, investment shows "Contact us" (`FORMATS` in `content.ts`).
+- Phone numbers, store hours, news and legal pages are SAMPLE content.
+
+See `MIGRATION_REPORT.md` for what changed during the React/Vite → Next.js/TypeScript migration.
