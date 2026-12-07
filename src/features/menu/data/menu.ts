@@ -15,12 +15,20 @@ export const MENU_HERO: MenuHero = {
 
 export const MENU: MenuItem[] = [
   { id: 'golden-longest-fries', name: 'Golden Longest Fries', price: 'USD 9.99', image: '/images/optimized/longest-fries.webp', emoji: '🍟', bg: 'bg-[#3B2418]', text: 'text-white' },
-  { id: 'signature-mix', name: 'Signature Mix', price: 'USD 3.57', image: '/images/menu/signature-mix.png', emoji: '🍟', bg: 'bg-[#FFB800]', text: 'text-brand-choc' },
+  { id: 'signature-mix', name: 'Signature Mix', price: 'USD 3.57', image: '/images/menu/signature-mix.png', emoji: '🍟', bg: 'bg-[#FFB800]', text: 'text-brand-choc', note: 'Up to 3 flavors' },
   { id: 'spicy-long-potato', name: 'Spicy Long Potato', price: 'USD 3.57', image: '/images/menu/spicy-long-potato.png', emoji: '🌶️', bg: 'bg-[#B3122E]', text: 'text-white' },
-  { id: 'chicken-pop', name: 'Chicken Pop', price: '', image: '/images/menu/chicken-pop.png', emoji: '🍗', bg: 'bg-[#3B2418]', text: 'text-white' },
-  { id: 'fried-nugget', name: 'Fried Nugget', price: '', image: '/images/menu/fried-nugget.png', emoji: '🍗', bg: 'bg-[#E8731A]', text: 'text-white' },
-  { id: 'chicken-ring', name: 'Chicken Ring', price: '', image: '/images/menu/chicken-ring.png', emoji: '🍩', bg: 'bg-[#A50E27]', text: 'text-white' },
-  { id: 'chicken-wing', name: 'Chicken Wing', price: '', image: '/images/menu/chicken-wing.png', emoji: '🍗', bg: 'bg-[#FFF1EC]', text: 'text-brand-choc' },
+  { id: 'chicken-pop', name: 'Chicken Pop', price: 'USD 3.45', image: '/images/menu/chicken-pop.png', emoji: '🍗', bg: 'bg-[#3B2418]', text: 'text-white', sizes: [{ label: 'Large', pieces: 8, price: 'USD 3.45' }, { label: 'Mega', pieces: 12, price: 'USD 4.60' }, { label: 'Jumbo', pieces: 17, price: 'USD 5.40' }] },
+  { id: 'fried-nugget', name: 'Fried Nugget', price: 'USD 3.00', image: '/images/menu/fried-nugget.png', emoji: '🍗', bg: 'bg-[#E8731A]', text: 'text-white', sizes: [{ label: 'Large', pieces: 5, price: 'USD 3.00' }, { label: 'Mega', pieces: 6, price: 'USD 3.30' }, { label: 'Jumbo', pieces: 8, price: 'USD 3.90' }] },
+  { id: 'chicken-ring', name: 'Chicken Ring', price: 'USD 3.10', image: '/images/menu/chicken-ring.png', emoji: '🍩', bg: 'bg-[#A50E27]', text: 'text-white', sizes: [{ label: 'Large', pieces: 6, price: 'USD 3.10' }, { label: 'Mega', pieces: 8, price: 'USD 3.45' }, { label: 'Jumbo', pieces: 10, price: 'USD 4.10' }] },
+  { id: 'chicken-wing', name: 'Chicken Wing', price: 'USD 3.95', image: '/images/menu/chicken-wing.png', emoji: '🍗', bg: 'bg-[#FFF1EC]', text: 'text-brand-choc', sizes: [{ label: 'Large', pieces: 3, price: 'USD 3.95' }, { label: 'Mega', pieces: 4, price: 'USD 5.25' }, { label: 'Jumbo', pieces: 5, price: 'USD 6.10' }] },
+];
+
+// Flavors for the long fries, shown in the red "Choose flavor here" card below the fries.
+export const FRIES_FLAVORS: { id: 'pizza' | 'original-cheese' | 'onion-cheese' | 'spicy-cheese'; name: string }[] = [
+  { id: 'pizza', name: 'Pizza' },
+  { id: 'original-cheese', name: 'Original Cheese' },
+  { id: 'onion-cheese', name: 'Onion Cheese' },
+  { id: 'spicy-cheese', name: 'Spicy Cheese' },
 ];
 
 // How many tiles show before the "See all menu" button is pressed.

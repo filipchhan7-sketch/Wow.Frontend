@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     // WebP only: AVIF encoding is much slower on the first request of each image.
     formats: ['image/webp'],
+    // 75 = default; 92 is used for the big hero/menu photos so fries stay sharp.
+    qualities: [75, 92],
   },
   async headers() {
     return [

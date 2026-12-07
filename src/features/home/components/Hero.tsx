@@ -4,33 +4,65 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { HandCoins } from 'lucide-react';
 import Button, { FranchiseCTA } from '@/components/ui/Button';
-import styles from './Hero.module.css';
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#fff8f1] pb-10 pt-28 sm:pt-36 lg:min-h-[620px] lg:pb-16">
-      {/* soft warm glow behind the text */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_40%,rgba(255,190,45,0.22),transparent_50%)]"
-      />
-
+    <section className="relative isolate overflow-hidden bg-white pb-10 pt-28 sm:pt-36 lg:min-h-[620px] lg:pb-16">
       {/* Golden fries artwork: right side, kept clear of the headline and actions */}
       <div
         aria-hidden="true"
-        className={`${styles.artFade} pointer-events-none relative z-0 mx-4 mt-8 h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:top-28 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[56%]`}
+        className="pointer-events-none relative z-0 mx-4 mt-8 h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:top-28 lg:mx-0 lg:mt-0 lg:h-auto lg:w-[50%]"
       >
-        <Image
-          src="/images/optimized/longest-fries.webp"
-          alt=""
-          width={1076}
-          height={945}
-          priority
-          sizes="(min-width: 1024px) 56vw, 100vw"
-          className="h-full w-full object-contain"
-        />
+        {/* 1) flies in from the right, overshoots and settles (the section clips it, so the title is never touched) */}
+        <motion.div
+          className="h-full w-full"
+          initial={reduceMotion ? false : { opacity: 0, x: 640, y: 40, rotate: 10 }}
+          animate={{ opacity: 1, x: 0, y: 0, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 85, damping: 11, mass: 1, opacity: { duration: 0.2 } }}
+        >
+          {/* 2) once landed, flexes left to right like a shake */}
+          <motion.div
+            className="h-full w-full"
+            animate={reduceMotion ? undefined : { x: [0, -14, 14, -9, 9, -4, 0], rotate: [0, -2.5, 2.5, -1.8, 1.8, -0.8, 0] }}
+            transition={{ duration: 1, delay: 1, ease: 'easeInOut' }}
+          >
+            {/* 3) then a gentle float + glass shine */}
+            <div className="relative h-full w-full motion-safe:animate-fries-float motion-safe:[animation-delay:2s]">
+              <Image
+                src="/images/optimized/longest-fries.webp"
+                alt=""
+                width={1076}
+                height={945}
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="h-full w-full object-contain"
+              />
+              {!reduceMotion && (
+                <motion.div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: 'linear-gradient(105deg, transparent 44%, rgba(255,255,255,.09) 48%, rgba(255,255,255,.36) 50%, rgba(255,255,255,.09) 52%, transparent 56%)',
+                    backgroundSize: '250% 100%',
+                    backgroundPosition: '150% 50%',
+                    maskImage: 'url("/images/optimized/longest-fries.webp")',
+                    WebkitMaskImage: 'url("/images/optimized/longest-fries.webp")',
+                    maskSize: 'contain',
+                    WebkitMaskSize: 'contain',
+                    maskPosition: 'center',
+                    WebkitMaskPosition: 'center',
+                    maskRepeat: 'no-repeat',
+                    WebkitMaskRepeat: 'no-repeat',
+                  }}
+                  animate={{ backgroundPosition: ['150% 50%', '-150% 50%'] }}
+                  transition={{ duration: 2, delay: 2.1, repeat: Infinity, repeatDelay: 2.5, ease: 'easeInOut' }}
+                />
+              )}
+            </div>
+          </motion.div>
+        </motion.div>
       </div>
 
       {/* TEXT: stays in the left half */}

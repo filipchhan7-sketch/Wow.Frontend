@@ -41,7 +41,7 @@ function NavList({ collapsed, onNavigate }: { collapsed: boolean; onNavigate?: (
                   <Link href={href} onClick={onNavigate} title={collapsed ? label : undefined} aria-current={active ? 'page' : undefined}
                     className={cn('group flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-all duration-150',
                       collapsed && 'justify-center px-0',
-                      active ? 'bg-brand-yellow text-brand-choc shadow-sm' : 'text-brand-tile/70 hover:bg-white/8 hover:text-brand-tile')}>
+                      active ? 'rounded-full bg-gradient-to-b from-[#FFE08A] to-brand-yellow text-brand-choc shadow-[inset_0_1.5px_0_rgb(255_255_255/.9),0_8px_18px_-8px_rgb(247_172_0/.8)]' : 'text-brand-tile/75 hover:bg-white/10 hover:text-brand-tile')}>
                     <Icon className={cn('h-[18px] w-[18px] shrink-0 transition-transform', !active && 'group-hover:scale-110')} />
                     {!collapsed && <span className="truncate">{label}</span>}
                   </Link>
@@ -60,7 +60,7 @@ export default function AdminSidebar({ collapsed, onToggle, mobileOpen, onMobile
     <>
       {/* Desktop */}
       <motion.aside initial={false} animate={{ width: collapsed ? 76 : 264 }} transition={{ duration: 0.2, ease: 'easeOut' }}
-        className="sticky top-0 z-30 hidden h-screen shrink-0 flex-col bg-brand-choc lg:flex">
+        className="sticky top-0 z-30 hidden h-screen shrink-0 flex-col bg-gradient-to-b from-brand-charred to-brand-choc shadow-[inset_-1px_0_0_rgb(255_255_255/.08),8px_0_30px_-12px_rgb(var(--brand-dark)/.5)] lg:flex">
         <div className={cn('flex h-16 items-center border-b border-white/8 px-4', collapsed && 'justify-center px-0')}><Brand collapsed={collapsed} /></div>
         <NavList collapsed={collapsed} />
         <div className="border-t border-white/8 p-3">

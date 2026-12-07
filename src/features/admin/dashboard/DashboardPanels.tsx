@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Boxes, CalendarPlus, Eye, Handshake, Newspaper, Plus, Store, TrendingUp,
   Activity as ActivityIcon, type LucideIcon,
@@ -11,6 +12,13 @@ import { Modal } from '@/components/admin/ui/Modal';
 import { useAdminStore } from '@/features/admin/state/AdminStore';
 import { formatDate, timeAgo } from '@/features/admin/lib/utils';
 import type { Application } from '@/features/admin/types/models';
+
+/** Staggered fade-and-slide for list rows. */
+const itemMotion = (i: number) => ({
+  initial: { opacity: 0, y: 10 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.45, delay: 0.35 + i * 0.07, ease: [0.22, 1, 0.36, 1] as const },
+});
 
 const PRIORITY_ORDER = { High: 0, Medium: 1, Low: 2 } as const;
 
@@ -22,12 +30,12 @@ export function UpcomingApplications() {
     .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority] || b.submittedAt.localeCompare(a.submittedAt))
     .slice(0, 5);
   return (
-    <Card>
+    <Card glass className="h-full">
       <CardHeader title="Applications to review" subtitle="Highest priority first" action={<Link href="/admin/franchise" className="text-xs font-semibold text-brand-red hover:underline">View all</Link>} />
       {rows.length === 0 && <p className="py-6 text-center text-sm text-brand-choc/55">Nothing waiting for review 🎉</p>}
       <ul className="divide-y divide-brand-choc/8">
-        {rows.map((a) => (
-          <li key={a.id} className="flex flex-wrap items-center gap-3 py-3">
+        {rows.map((a, i) => (
+          <motion.li key={a.id} {...itemMotion(i)} className="flex flex-wrap items-center gap-3 py-3">
             <Avatar name={a.name} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{a.name}</p>
@@ -35,7 +43,7 @@ export function UpcomingApplications() {
             </div>
             <div className="flex items-center gap-2"><StatusBadge status={a.priority} /><StatusBadge status={a.status} />
               <IconBtn label={`View details for ${a.name}`} onClick={() => setSelected(a)}><Eye className="h-4 w-4" /></IconBtn></div>
-          </li>
+          </motion.li>
         ))}
       </ul>
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.name ?? ''} description={selected?.company} size="sm"
@@ -58,16 +66,16 @@ const MODULE_ICON: Record<string, LucideIcon> = { Products: Boxes, Franchise: Ha
 export function RecentActivities() {
   const { activity } = useAdminStore();
   return (
-    <Card>
+    <Card glass className="h-full">
       <CardHeader title="Recent activities" subtitle="Latest admin and business events" action={<Link href="/admin/activity-logs" className="text-xs font-semibold text-brand-red hover:underline">View log</Link>} />
       <ul className="space-y-1">
-        {activity.slice(0, 6).map((a) => {
+        {activity.slice(0, 6).map((a, i) => {
           const Icon = MODULE_ICON[a.module] ?? ActivityIcon;
           return (
-            <li key={a.id} className="flex items-start gap-3 rounded-xl p-2 transition hover:bg-brand-choc/[.03]">
+            <motion.li key={a.id} {...itemMotion(i)} className="flex items-start gap-3 rounded-xl p-2 transition hover:bg-white/60">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-yellow/25"><Icon className="h-4 w-4" /></span>
               <div className="min-w-0"><p className="text-sm font-medium leading-snug">{a.description}</p><p className="text-xs text-brand-choc/50">{a.admin} · {timeAgo(a.at)}</p></div>
-            </li>
+            </motion.li>
           );
         })}
       </ul>

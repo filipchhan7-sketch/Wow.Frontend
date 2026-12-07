@@ -10,6 +10,65 @@
 }
 
 @layer components {
+  /* Liquid glass — built only from the brand tokens (tile, potato, yellow, scarlet, charred, dark). */
+  .liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(145deg, rgb(255 255 255 / .78) 0%, rgb(var(--brand-tile) / .5) 100%);
+    border: 1px solid rgb(255 255 255 / .85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / .95),
+      inset 0 -1.5px 0 rgb(var(--brand-potato) / .45),
+      0 22px 44px -22px rgb(var(--brand-dark) / .35),
+      0 3px 8px rgb(var(--brand-dark) / .06);
+  }
+  /* Specular sheen across the top-left, like light catching the glass edge. */
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / .75) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .ambient-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(64px);
+    animation: ambient-drift ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) { .ambient-blob { animation: none; } }
+  /* Glass pill buttons: gloss on top, soft coloured shadow below. */
+  .glass-pill {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: .5rem;
+    border-radius: 9999px;
+    padding: 0 1.25rem;
+    font-size: .875rem;
+    font-weight: 700;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .glass-pill:hover { transform: translateY(-2px); }
+  .glass-pill:active { transform: translateY(0) scale(.97); }
+  .glass-pill-primary {
+    color: rgb(var(--brand-dark));
+    background: linear-gradient(180deg, rgb(255 214 110) 0%, rgb(var(--brand-yellow)) 55%, rgb(var(--brand-brown-yellow)) 100%);
+    border: 1px solid rgb(255 255 255 / .6);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .85), inset 0 -2px 4px rgb(var(--brand-brown-yellow) / .5), 0 10px 22px -8px rgb(var(--brand-yellow) / .8);
+  }
+  .glass-pill-secondary {
+    color: rgb(var(--brand-dark));
+    background: linear-gradient(180deg, rgb(255 255 255 / .85), rgb(255 255 255 / .45));
+    border: 1px solid rgb(255 255 255 / .9);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .95), 0 10px 22px -10px rgb(var(--brand-dark) / .35);
+  }
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
   .section { @apply py-20 sm:py-28; }
   .chip { @apply inline-flex items-center gap-1 rounded-full bg-brand-yellow/60 px-3 py-1 text-xs font-bold uppercase tracking-wider; }
@@ -38,9 +97,18 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes ambient-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(50px, 40px, 0) scale(1.12); }
+}
 .page-enter {
   animation: page-in 0.15s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-enter { animation: none; }
+}
+
+/* Menu glass background: pause CSS animations while the section is off-screen. */
+[data-live="false"] * {
+  animation-play-state: paused !important;
 }

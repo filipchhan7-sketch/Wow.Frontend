@@ -4,7 +4,7 @@ import ImageCarousel from '@/features/franchise/components/ImageCarousel';
 
 export default function FranchisePage() {
   return (
-    // if you want add like headline on Bring ... ad in PageHeader only use this eyebrow="Franchise opportunity" 
+    // if you want add like headline on Bring ... ad in PageHeader only use this eyebrow="Franchise opportunity"
     <>
       <PageHeader title={'BRING WOW POTATO\nTO YOUR CITY'} sub="Explore a franchise partnership with a memorable fries brand." heroBackground="/images/A3%20Light.png">
         <FranchiseCTA location="franchise_hero">Become a Franchise Partner →</FranchiseCTA>

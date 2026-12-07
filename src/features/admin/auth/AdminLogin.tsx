@@ -48,13 +48,16 @@ export default function AdminLogin() {
         <div aria-hidden className="pointer-events-none absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-brand-red/30 blur-3xl" />
       </aside>
 
-      <main className="flex items-center justify-center bg-[#F7F4EF] px-5 py-10">
+      <main className="relative isolate flex items-center justify-center overflow-hidden bg-brand-cream px-5 py-10">
+        <div aria-hidden className="ambient-blob -left-10 top-[10%] -z-10 h-80 w-80 bg-brand-yellow/50" style={{ animationDuration: '18s' }} />
+        <div aria-hidden className="ambient-blob -right-10 bottom-[5%] -z-10 h-96 w-96 bg-brand-scarlet/20" style={{ animationDuration: '22s', animationDelay: '-6s' }} />
+        <div aria-hidden className="ambient-blob bottom-[20%] left-[30%] -z-10 h-72 w-72 bg-brand-potato/80" style={{ animationDuration: '20s', animationDelay: '-3s' }} />
         <div className="w-full max-w-md">
           <div className="mb-8 flex items-center gap-3 lg:hidden">
             <Image src="/images/wow-logo.png" alt="" width={48} height={45} className="h-11 w-11 object-contain" />
             <span className="font-display text-xl font-bold">WOW <span className="text-brand-red">POTATO</span></span>
           </div>
-          <div className="rounded-3xl border border-brand-choc/10 bg-white p-7 shadow-card sm:p-9">
+          <div className="liquid-glass rounded-[32px] p-7 sm:p-9">
             <div className="mb-1 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-yellow"><LockKeyhole className="h-5 w-5" /></div>
             <h2 className="mt-3 font-display text-2xl font-bold">Admin sign in</h2>
             <p className="mt-1 text-sm text-brand-choc/60">Welcome back. Sign in to continue.</p>

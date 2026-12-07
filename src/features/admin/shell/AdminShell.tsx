@@ -18,6 +18,18 @@ function ShellSkeleton() {
   );
 }
 
+/** Brand-coloured blobs fixed behind every admin page; they give the glass panels something to blur. */
+function AmbientBackground() {
+  return (
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="ambient-blob left-[12%] top-[8%] h-[26rem] w-[26rem] bg-brand-yellow/45" style={{ animationDuration: '18s' }} />
+      <div className="ambient-blob right-[-4%] top-[28%] h-[30rem] w-[30rem] bg-brand-scarlet/20" style={{ animationDuration: '22s', animationDelay: '-6s' }} />
+      <div className="ambient-blob bottom-[-6%] left-[30%] h-[26rem] w-[26rem] bg-brand-potato/80" style={{ animationDuration: '20s', animationDelay: '-3s' }} />
+      <div className="ambient-blob bottom-[10%] right-[22%] h-[18rem] w-[18rem] bg-brand-orange/30" style={{ animationDuration: '16s', animationDelay: '-9s' }} />
+    </div>
+  );
+}
+
 export default function AdminShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -34,7 +46,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
   return (
     <ToastProvider>
       <AdminStoreProvider>
-        <div className="flex min-h-screen bg-[#F7F4EF] text-brand-choc">
+        <div className="relative isolate flex min-h-screen bg-brand-cream text-brand-choc">
+          <AmbientBackground />
           <AdminSidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} mobileOpen={mobileOpen} onMobileClose={() => setMobileOpen(false)} />
           <div className="flex min-w-0 flex-1 flex-col">
             <AdminHeader onOpenMenu={() => setMobileOpen(true)} />

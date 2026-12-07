@@ -15,6 +15,10 @@ export interface MenuItem {
   bg: string;
   /** Tailwind classes */
   text: string;
+  /** Size options with price, e.g. Large / Mega / Jumbo */
+  sizes?: { label: string; pieces: number; price: string }[];
+  /** Small note under the price, e.g. "Up to 3 flavors" */
+  note?: string;
 }
 
 export interface CustomProduct {

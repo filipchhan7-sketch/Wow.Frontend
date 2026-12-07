@@ -5,7 +5,7 @@ import { ImagePlus, Search, X } from 'lucide-react';
 import { cn } from '@/features/admin/lib/utils';
 import { Thumb } from '@/components/admin/ui/primitives';
 
-const CONTROL = 'w-full rounded-xl border border-brand-choc/15 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-brand-choc/35 focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/35';
+const CONTROL = 'w-full rounded-2xl border border-white/90 bg-white/75 px-3.5 py-2.5 text-sm shadow-[inset_0_1px_3px_rgb(var(--brand-dark)/.08)] outline-none backdrop-blur transition placeholder:text-brand-choc/40 focus:border-brand-orange focus:bg-white focus:ring-4 focus:ring-brand-yellow/35';
 const CONTROL_ERR = '!border-brand-red focus:!ring-brand-red/15';
 
 export function Field({ label, error, hint, children, htmlFor, className }: { label: string; error?: string; hint?: string; children: ReactNode; htmlFor?: string; className?: string }) {
@@ -57,7 +57,7 @@ export function SelectField({ label, options, error, wrapperClassName, className
 export function FilterSelect({ value, onChange, options, allLabel, label }: { value: string; onChange: (v: string) => void; options: readonly string[]; allLabel?: string; label: string }) {
   return (
     <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}
-      className="min-h-10 rounded-xl border border-brand-choc/15 bg-white px-3 text-sm font-medium outline-none transition focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/35">
+      className="min-h-10 rounded-full border border-white/90 bg-white/75 px-4 text-sm font-medium shadow-[inset_0_1px_3px_rgb(var(--brand-dark)/.08)] outline-none backdrop-blur transition focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/35">
       {allLabel !== undefined && <option value="">{allLabel}</option>}
       {options.map((o) => <option key={o} value={o}>{o}</option>)}
     </select>
@@ -69,7 +69,7 @@ export function SearchInput({ value, onChange, placeholder = 'Search…', classN
     <div className={cn('relative min-w-[200px] flex-1 sm:max-w-xs', className)}>
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-choc/40" />
       <input type="search" aria-label={placeholder} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-        className="min-h-10 w-full rounded-xl border border-brand-choc/15 bg-white pl-9 pr-3 text-sm outline-none transition placeholder:text-brand-choc/40 focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/35" />
+        className="min-h-10 w-full rounded-full border border-white/90 bg-white/75 pl-9 pr-3 text-sm shadow-[inset_0_1px_3px_rgb(var(--brand-dark)/.08)] outline-none backdrop-blur transition placeholder:text-brand-choc/40 focus:border-brand-orange focus:ring-4 focus:ring-brand-yellow/35" />
     </div>
   );
 }
@@ -130,10 +130,10 @@ export function ImageUpload({ value, onChange, label = 'Image' }: { value: strin
 
 export function Segmented<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: ReadonlyArray<{ value: T; label: string }>; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex rounded-xl bg-brand-choc/6 p-1">
+    <div role="tablist" aria-label={label} className="inline-flex rounded-full border border-white/80 bg-white/45 p-1 shadow-[inset_0_1px_3px_rgb(var(--brand-dark)/.08)] backdrop-blur">
       {options.map((o) => (
         <button key={o.value} type="button" role="tab" aria-selected={value === o.value} onClick={() => onChange(o.value)}
-          className={cn('min-h-8 rounded-lg px-3 text-xs font-semibold transition', value === o.value ? 'bg-white shadow-sm' : 'text-brand-choc/60 hover:text-brand-choc')}>
+          className={cn('min-h-8 rounded-full px-4 text-xs font-bold transition', value === o.value ? 'bg-gradient-to-b from-[#FFE08A] to-brand-yellow text-brand-choc shadow-[inset_0_1px_0_rgb(255_255_255/.9),0_6px_12px_-6px_rgb(247_172_0/.8)]' : 'text-brand-choc/60 hover:text-brand-choc')}>
           {o.label}
         </button>
       ))}

@@ -29,6 +29,9 @@ export default function TimelinePath({ points, width, height, draw, duration }: 
   const gradientId = useId();
   const reduce = useReducedMotion();
   const d = buildPath(points);
+  const start = points[0];
+  const end = points[points.length - 1];
+  const ex = end.x + 6;
 
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute inset-0" width={width} height={height} viewBox={`0 0 ${width} ${height}`} fill="none">
@@ -56,6 +59,26 @@ export default function TimelinePath({ points, width, height, draw, duration }: 
           transition={{ strokeDashoffset: { duration: reduce ? 0 : duration, ease: 'easeInOut' }, opacity: { duration: 0.2 } }}
         />
       ))}
+      {/* Start dot and arrowhead: the journey begins here and keeps going. */}
+      <motion.circle
+        cx={start.x}
+        cy={start.y}
+        r={9}
+        style={{ fill: 'rgb(var(--brand-scarlet))' }}
+        initial={{ opacity: 0, scale: 0 }}
+        animate={draw ? { opacity: 1, scale: 1 } : undefined}
+        transition={{ duration: 0.3 }}
+      />
+      <motion.path
+        d={`M ${ex - 16} ${end.y - 12} L ${ex} ${end.y} L ${ex - 16} ${end.y + 12}`}
+        style={{ stroke: 'rgb(var(--brand-brown-yellow))' }}
+        strokeWidth={6}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ opacity: 0 }}
+        animate={draw ? { opacity: 1 } : undefined}
+        transition={{ delay: reduce ? 0 : duration, duration: 0.3 }}
+      />
     </svg>
   );
 }

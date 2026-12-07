@@ -13,12 +13,6 @@ import Logo from '@/components/layout/Logo';
 
 const MotionImage = motion.create(Image);
 
-const FRANCHISE_LINKS: ReadonlyArray<readonly [label: string, to: string]> = [
-  ['Franchise Opportunity', '/franchise'],
-  ['International Franchise', '/international'],
-  ['Franchise Application', '/franchise/apply'],
-];
-
 // Animated crown: the wrapper handles centering, the image handles motion
 function Crown({ size = 'h-3 w-3' }: { size?: string }) {
   return (
@@ -39,7 +33,6 @@ function Crown({ size = 'h-3 w-3' }: { size?: string }) {
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [franchiseOpen, setFranchiseOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname() || '/';
 
@@ -73,18 +66,6 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-8 xl:flex 2xl:gap-10" aria-label="Main">
           {NAV.map((n) => (
-            n.to === '/franchise' ? (
-              <div key={n.to} className="relative flex h-11 items-center" onMouseEnter={() => setFranchiseOpen(true)} onMouseLeave={() => setFranchiseOpen(false)} onFocus={() => setFranchiseOpen(true)} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFranchiseOpen(false); }}>
-                <NavLink to={n.to} className="flex h-11 items-center whitespace-nowrap text-sm font-semibold transition-colors hover:text-brand-red">
-                  {({ isActive }) => <span className="relative py-1"><span className="relative inline-flex"><Crown />{n.label}</span>{isActive && <motion.span layoutId="nav-underline" className="absolute -bottom-0.5 left-0 right-0 h-1 rounded-full bg-brand-red" />}</span>}
-                </NavLink>
-                <div className={`absolute left-1/2 top-full z-50 w-60 -translate-x-1/2 pt-3 transition-opacity duration-150 ${franchiseOpen ? 'visible opacity-100' : 'invisible opacity-0'}`}>
-                  <div className="rounded-2xl bg-white p-2 text-brand-choc shadow-xl ring-1 ring-brand-choc/10">
-                    {FRANCHISE_LINKS.map(([label, to]) => <Link key={to} href={to} className="block rounded-xl px-4 py-3 text-sm font-semibold hover:bg-brand-yellow/40">{label}</Link>)}
-                  </div>
-                </div>
-              </div>
-            ) : (
             <NavLink key={n.to} to={n.to} className="flex h-11 items-center whitespace-nowrap text-sm font-semibold transition-colors hover:text-brand-red">
               {({ isActive }) => (
                   <span className="relative py-1">
@@ -96,7 +77,6 @@ export default function Navbar() {
                 </span>
               )}
             </NavLink>
-            )
           ))}
         </nav>
 
@@ -133,7 +113,6 @@ export default function Navbar() {
                       {n.label}
                     </span>
                   </NavLink>
-                  {n.to === '/franchise' && <div className="ml-5 border-l-2 border-brand-yellow pl-3">{FRANCHISE_LINKS.map(([label, to]) => <Link key={to} href={to} className="block rounded-xl px-4 py-2 text-sm font-semibold text-brand-choc/75 hover:bg-brand-yellow/40">{label}</Link>)}</div>}
                 </motion.div>
               ))}
               <Link href="/contact" className="rounded-2xl px-4 py-3 font-display text-2xl font-semibold hover:bg-brand-yellow/40">Contact</Link>

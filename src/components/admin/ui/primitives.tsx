@@ -6,9 +6,12 @@ import { cn, initials } from '@/features/admin/lib/utils';
 import { STATUS_COLORS } from '@/features/admin/lib/constants';
 import type { ApplicationStatus } from '@/features/admin/types/models';
 
-export function Card({ className, children, hover = false }: { className?: string; children: ReactNode; hover?: boolean }) {
+/** Liquid-glass panel. Pass `glass={false}` for a flat solid card. */
+export function Card({ className, children, hover = false, glass = true }: { className?: string; children: ReactNode; hover?: boolean; glass?: boolean }) {
   return (
-    <div className={cn('rounded-2xl border border-brand-choc/10 bg-white p-5 shadow-[0_1px_2px_rgb(var(--brand-dark)/.05)]', hover && 'transition duration-200 hover:-translate-y-0.5 hover:shadow-card', className)}>
+    <div className={cn(
+      glass ? 'liquid-glass rounded-[28px] p-6' : 'rounded-2xl border border-brand-choc/10 bg-white p-5 shadow-[0_1px_2px_rgb(var(--brand-dark)/.05)]',
+      hover && 'transition duration-300 hover:-translate-y-1', hover && !glass && 'hover:shadow-card', className)}>
       {children}
     </div>
   );
@@ -28,11 +31,11 @@ export function CardHeader({ title, subtitle, action }: { title: string; subtitl
 
 type Variant = 'primary' | 'dark' | 'outline' | 'ghost' | 'danger';
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-brand-yellow text-brand-choc hover:bg-brand-yellow/85 shadow-sm',
-  dark: 'bg-brand-choc text-brand-tile hover:bg-brand-charred',
-  outline: 'border border-brand-choc/15 bg-white text-brand-choc hover:bg-brand-choc/5',
-  ghost: 'text-brand-choc/70 hover:bg-brand-choc/5 hover:text-brand-choc',
-  danger: 'bg-brand-red text-white hover:bg-brand-crimson',
+  primary: 'glass-pill-primary hover:-translate-y-0.5',
+  dark: 'border border-white/10 bg-gradient-to-b from-brand-charred to-brand-choc text-brand-tile shadow-[inset_0_1.5px_0_rgb(255_255_255/.18),0_10px_22px_-10px_rgb(var(--brand-dark)/.7)] hover:-translate-y-0.5',
+  outline: 'glass-pill-secondary hover:-translate-y-0.5',
+  ghost: 'text-brand-choc/70 hover:bg-white/60 hover:text-brand-choc',
+  danger: 'border border-white/20 bg-gradient-to-b from-brand-red to-brand-crimson text-white shadow-[inset_0_1.5px_0_rgb(255_255_255/.3),0_10px_22px_-10px_rgb(var(--brand-scarlet)/.8)] hover:-translate-y-0.5',
 };
 
 interface BtnProps extends ButtonHTMLAttributes<HTMLButtonElement> { variant?: Variant; size?: 'sm' | 'md'; icon?: ReactNode }
@@ -41,7 +44,7 @@ export function Btn({ variant = 'outline', size = 'md', icon, className, childre
     <button
       type={type}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[.97] disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-bold transition duration-200 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50',
         size === 'sm' ? 'min-h-8 px-3 text-xs' : 'min-h-10 px-4 text-sm',
         VARIANTS[variant], className,
       )}
@@ -54,7 +57,7 @@ export function Btn({ variant = 'outline', size = 'md', icon, className, childre
 
 export function IconBtn({ label, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
   return (
-    <button type="button" aria-label={label} title={label} className={cn('inline-flex h-9 w-9 items-center justify-center rounded-lg text-brand-choc/60 transition hover:bg-brand-choc/5 hover:text-brand-choc active:scale-95 disabled:opacity-40', className)} {...rest}>
+    <button type="button" aria-label={label} title={label} className={cn('inline-flex h-9 w-9 items-center justify-center rounded-lg text-brand-choc/60 transition hover:bg-white/70 hover:text-brand-choc active:scale-95 disabled:opacity-40', className)} {...rest}>
       {children}
     </button>
   );
@@ -145,8 +148,8 @@ export function PageHeader({ title, description, actions }: { title: string; des
 /** Small summary tile used at the top of module pages. */
 export function MiniStat({ label, value, tone }: { label: string; value: ReactNode; tone?: string }) {
   return (
-    <Card className="!p-4">
-      <p className="text-xs font-medium text-brand-choc/55">{label}</p>
+    <Card hover className="!rounded-3xl !p-4">
+      <p className="text-xs font-medium text-brand-choc/60">{label}</p>
       <p className={cn('mt-1 font-display text-2xl font-bold', tone)}>{value}</p>
     </Card>
   );

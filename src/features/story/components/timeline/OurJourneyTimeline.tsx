@@ -7,11 +7,14 @@ import TimelinePath, { type Point } from './TimelinePath';
 import TimelineMilestone, { TimelineMarker } from './TimelineMilestone';
 import { STORE_MILESTONES, type StoreMilestone } from '@/features/story/data/timeline-data';
 
-// Desktop/tablet geometry (px). Cards sit above or below a curve that runs through the middle band.
-const CARD_SPACE = 275; // room reserved for a card
-const GAP = 44; // marker centre → card edge
-const WAVE = 90; // vertical distance between a crest and a trough
-const STAGE_HEIGHT = CARD_SPACE * 2 + GAP * 2 + WAVE;
+// Desktop/tablet geometry (px). A wavy curve with all cards hanging below it.
+const CARD_SPACE = 310; // room reserved for a card
+const GAP = 52; // marker centre → card edge
+const WAVE = 64; // vertical distance between a crest and a trough
+const EDGE = 20; // inset so the glow and arrowhead are never clipped
+const TOP = 32; // space above the highest marker centre
+// All cards sit below the curve so the whole timeline fits in one viewport.
+const STAGE_HEIGHT = TOP + WAVE + GAP + CARD_SPACE;
 const MIN_COLUMN = 220; // beyond this the timeline scrolls sideways instead of squeezing cards
 const DRAW_SECONDS = 2;
 
@@ -29,14 +32,15 @@ function HorizontalTimeline({ milestones }: { milestones: StoreMilestone[] }) {
   }, []);
 
   const count = milestones.length;
-  const crest = CARD_SPACE + GAP;
+  const crest = TOP;
   const trough = crest + WAVE;
+  const lead = crest + WAVE / 2; // line enters/leaves at mid-height, clear of the cards
   const isAbove = (i: number) => i % 2 === 0;
   const markerY = (i: number) => (isAbove(i) ? crest : trough);
   const points: Point[] = [
-    { x: 0, y: trough },
+    { x: EDGE, y: lead },
     ...milestones.map((_, i) => ({ x: ((i + 0.5) / count) * width, y: markerY(i) })),
-    { x: width, y: isAbove(count - 1) ? trough : crest },
+    { x: width - EDGE, y: lead },
   ];
 
   return (
@@ -44,7 +48,6 @@ function HorizontalTimeline({ milestones }: { milestones: StoreMilestone[] }) {
       <ol ref={stage} className="relative" style={{ height: STAGE_HEIGHT, minWidth: count * MIN_COLUMN }}>
         {width > 0 && <TimelinePath points={points} width={width} height={STAGE_HEIGHT} draw={inView} duration={DRAW_SECONDS} />}
         {milestones.map((m, i) => {
-          const above = isAbove(i);
           const delay = ((i + 0.5) / count) * DRAW_SECONDS;
           return (
             <li key={m.id} className="group pointer-events-none absolute inset-y-0" style={{ left: `${(i / count) * 100}%`, width: `${100 / count}%` }}>
@@ -53,7 +56,7 @@ function HorizontalTimeline({ milestones }: { milestones: StoreMilestone[] }) {
               </div>
               <div
                 className="absolute left-1/2 w-full max-w-sm -translate-x-1/2 px-2 lg:px-3"
-                style={above ? { bottom: STAGE_HEIGHT - markerY(i) + GAP } : { top: markerY(i) + GAP }}
+                style={{ top: markerY(i) + GAP }}
               >
                 <TimelineMilestone milestone={m} show={inView} delay={delay} />
               </div>

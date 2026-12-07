@@ -8,18 +8,22 @@ import OurJourneyTimeline from './timeline/OurJourneyTimeline';
 export default function StoryPage() {
   return (
     <>
-      <section aria-labelledby="story-hero-title" className="relative isolate min-h-[560px] overflow-hidden bg-[#fff8f1] pb-14 pt-28 sm:min-h-[620px] sm:pb-16 sm:pt-36">
+      <section aria-labelledby="story-hero-title" className="relative isolate min-h-[560px] overflow-hidden bg-brand-cream pb-14 pt-28 sm:min-h-[620px] sm:pb-16 sm:pt-36">
+        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_38%,rgba(255,190,45,0.2),transparent_42%)]" />
+        {/* Hana's Khmer diamond backdrop. `space` repeats only whole tiles, so no diamond is ever sliced at an edge. */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 top-[96px] bg-no-repeat opacity-25 sm:hidden"
-          style={{ backgroundImage: "url('/images/story-hero-character.webp')", backgroundPosition: 'right bottom', backgroundSize: 'auto 78%' }}
+          className="absolute inset-x-0 bottom-0 top-[96px] opacity-[0.28] sm:opacity-40 sm:[mask-image:linear-gradient(90deg,rgba(0,0,0,.65)_0%,rgba(0,0,0,.65)_40%,#000_65%)]"
+          style={{ backgroundImage: "url('/images/story-journey-pattern.svg')", backgroundSize: '260px 260px', backgroundRepeat: 'space' }}
         />
+        {/* Hana is a transparent cut-out, so the pattern shows continuously around her. */}
         <div
           aria-hidden="true"
-          className="absolute bottom-0 right-0 top-[96px] hidden w-[58%] bg-no-repeat sm:block"
-          style={{ backgroundImage: "url('/images/story-hero-character.webp')", backgroundPosition: 'right center', backgroundSize: 'auto 112%' }}
+          className="absolute bottom-0 right-0 top-[96px] w-full bg-contain bg-right-bottom bg-no-repeat opacity-25 sm:w-[45%] sm:opacity-100 xl:w-[50%]"
+          style={{ backgroundImage: "url('/images/story-hero-character-cutout.webp')" }}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_38%,rgba(255,190,45,0.2),transparent_42%),linear-gradient(90deg,#fff8f1_0%,rgba(255,248,241,0.98)_42%,rgba(255,248,241,0.78)_61%,rgba(255,248,241,0.08)_100%)]" />
+        {/* Fade the pattern and Hana into the page colour, so the hero flows into the next section with no hard edge. */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-brand-cream to-transparent sm:h-40" />
         <div className="container-x relative z-10 grid min-h-[420px] items-center lg:min-h-[490px] lg:grid-cols-[1.08fr_0.92fr]">
           <div className="max-w-2xl">
             {/* <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="chip bg-brand-yellow/80">Our story</motion.span> */}
@@ -43,8 +47,8 @@ export default function StoryPage() {
       <section className="py-10 sm:py-14 lg:py-20">
         <div className="container-x">
           <div className="card relative mx-auto max-w-4xl overflow-hidden px-5 py-7 sm:px-10 sm:py-9 lg:max-w-6xl lg:px-16 lg:py-16">
-            <div className="relative grid grid-cols-1 items-stretch gap-y-7 py-2 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-24">
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-[10%] left-1/2 top-[10%] hidden w-3 -translate-x-1/2 -rotate-[22deg] lg:block">
+            <div className="relative grid grid-cols-1 items-stretch gap-y-7 py-2 sm:grid-cols-2 sm:gap-x-8 lg:gap-x-12 xl:gap-x-24">
+            <div aria-hidden="true" className="pointer-events-none absolute bottom-[10%] left-1/2 top-[10%] hidden w-3 -translate-x-1/2 lg:block">
               <span className="absolute left-0 top-0 h-full w-[2px] rounded-full bg-brand-choc/80" />
               <span className="absolute left-[5px] top-0 h-full w-px rounded-full bg-brand-choc/60" />
             </div>
@@ -66,7 +70,7 @@ export default function StoryPage() {
                   <span className="block h-px rounded-full bg-brand-orange/70" />
                 </div>
                 <p className="mt-4 font-display text-lg font-semibold sm:text-xl lg:mt-8 lg:text-3xl">Deliver smiles through…</p>
-                <ul className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:mt-5 lg:gap-x-6 lg:gap-y-3">{MISSION.map((m) => <li key={m} className="flex items-start gap-2 text-xs leading-relaxed font-medium sm:text-sm lg:text-lg"><span aria-hidden="true" className="mt-1 text-brand-red">●</span>{m}</li>)}</ul>
+                <ul className="mt-2 grid gap-x-4 gap-y-1 lg:mt-5 lg:grid-cols-[auto_auto] lg:justify-start lg:gap-x-4 lg:gap-y-3 xl:gap-x-6">{MISSION.map((m) => <li key={m} className="flex items-start gap-2 text-xs leading-relaxed font-medium sm:text-sm lg:whitespace-nowrap lg:text-base xl:text-lg"><span aria-hidden="true" className="mt-1 text-brand-red">●</span>{m}</li>)}</ul>
               </article>
             </Reveal>
             </div>

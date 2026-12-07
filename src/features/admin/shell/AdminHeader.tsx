@@ -20,7 +20,7 @@ function Popover({ open, children, align = 'right', className = '' }: { open: bo
     <AnimatePresence>
       {open && (
         <motion.div initial={{ opacity: 0, y: -6, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.12 }}
-          className={`absolute top-full z-50 mt-2 rounded-2xl border border-brand-choc/10 bg-white p-2 shadow-xl ${align === 'right' ? 'right-0' : 'left-0'} ${className}`}>
+          className={`liquid-glass !bg-white/90 absolute top-full z-50 mt-2 rounded-3xl p-2 ${align === 'right' ? 'right-0' : 'left-0'} ${className}`}>
           {children}
         </motion.div>
       )}
@@ -44,7 +44,7 @@ function GlobalSearch() {
       <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-choc/40" />
       <input type="search" value={q} aria-label="Search admin pages" placeholder="Search pages…" onFocus={() => setOpen(true)} onChange={(e) => { setQ(e.target.value); setOpen(true); }}
         onKeyDown={(e) => { if (e.key === 'Enter' && results[0]) go(results[0].href); }}
-        className="min-h-10 w-full rounded-xl border border-brand-choc/10 bg-brand-choc/[.04] pl-9 pr-3 text-sm outline-none transition placeholder:text-brand-choc/40 focus:border-brand-orange focus:bg-white focus:ring-4 focus:ring-brand-yellow/35" />
+        className="min-h-10 w-full rounded-full border border-white/90 bg-white/70 pl-9 pr-3 text-sm shadow-[inset_0_1px_3px_rgb(var(--brand-dark)/.08)] outline-none transition placeholder:text-brand-choc/45 focus:border-brand-orange focus:bg-white focus:ring-4 focus:ring-brand-yellow/35" />
       <Popover open={open} align="left" className="w-full">
         {results.length === 0 ? <p className="px-3 py-2 text-sm text-brand-choc/55">No matching pages</p> : results.map((r) => (
           <button key={r.href} type="button" onClick={() => go(r.href)} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition hover:bg-brand-yellow/20">
@@ -124,7 +124,7 @@ export default function AdminHeader({ onOpenMenu }: { onOpenMenu: () => void }) 
   const current = findNav(pathname);
   const section = NAV.find((s) => s.items.some((i) => i.href === current?.href));
   return (
-    <header className="sticky top-0 z-20 border-b border-brand-choc/10 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-20 border-b border-white/70 bg-white/55 shadow-[0_10px_30px_-18px_rgb(var(--brand-dark)/.35),inset_0_-1px_0_rgb(var(--brand-potato)/.4)] backdrop-blur-2xl backdrop-saturate-150">
       <div className="flex min-h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
         <IconBtn label="Open menu" onClick={onOpenMenu} className="lg:hidden"><Menu className="h-5 w-5" /></IconBtn>
         <div className="min-w-0 md:w-56 lg:w-auto lg:shrink-0">

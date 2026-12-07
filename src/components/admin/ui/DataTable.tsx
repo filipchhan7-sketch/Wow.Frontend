@@ -47,9 +47,9 @@ export function DataTable<T>({ rows, columns, rowKey, pageSize = 8, empty, defau
 
   return (
     <div>
-      <div className="overflow-x-auto rounded-2xl border border-brand-choc/10 bg-white">
+      <div className="liquid-glass overflow-x-auto rounded-[28px]">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-brand-choc/10 bg-brand-choc/[.03] text-xs uppercase tracking-wide text-brand-choc/55">
+          <thead className="border-b border-brand-choc/10 bg-brand-potato/25 text-xs uppercase tracking-wide text-brand-choc/70">
             <tr>
               {columns.map((c) => {
                 const active = sort?.key === c.key;
@@ -68,7 +68,7 @@ export function DataTable<T>({ rows, columns, rowKey, pageSize = 8, empty, defau
           </thead>
           <tbody className="divide-y divide-brand-choc/8">
             {visible.map((row) => (
-              <tr key={rowKey(row)} className="transition-colors hover:bg-brand-yellow/8">
+              <tr key={rowKey(row)} className="transition-colors hover:bg-white/60">
                 {columns.map((c) => <td key={c.key} className={cn('px-4 py-3 align-middle', c.className)}>{c.render(row)}</td>)}
               </tr>
             ))}
@@ -81,9 +81,9 @@ export function DataTable<T>({ rows, columns, rowKey, pageSize = 8, empty, defau
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-brand-choc/60">
           <span>Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, sorted.length)} of {sorted.length}</span>
           <div className="flex items-center gap-1">
-            <button type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => setPage(page - 1)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-brand-choc/15 bg-white transition hover:bg-brand-choc/5 disabled:opacity-40"><ChevronLeft className="h-4 w-4" /></button>
+            <button type="button" aria-label="Previous page" disabled={page <= 1} onClick={() => setPage(page - 1)} className="glass-pill-secondary inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:-translate-y-0.5 disabled:opacity-40"><ChevronLeft className="h-4 w-4" /></button>
             <span className="px-2 font-semibold text-brand-choc">Page {page} / {pages}</span>
-            <button type="button" aria-label="Next page" disabled={page >= pages} onClick={() => setPage(page + 1)} className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-brand-choc/15 bg-white transition hover:bg-brand-choc/5 disabled:opacity-40"><ChevronRight className="h-4 w-4" /></button>
+            <button type="button" aria-label="Next page" disabled={page >= pages} onClick={() => setPage(page + 1)} className="glass-pill-secondary inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:-translate-y-0.5 disabled:opacity-40"><ChevronRight className="h-4 w-4" /></button>
           </div>
         </div>
       )}
